@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block css_container %}
+
+    <link rel="stylesheet" href="{{ url_for('static', path='search/spotpage.css')}}">
+    
+{% endblock %}
+
+{% block content %}
+
+<main>
+    <h1>Pontos turísticos encontrados:</h1>
+
+    <section id="spots-container">
+
+        <header>
+            <label for="">
+                <p>Selecionar todas</p>
+                <input type="checkbox" id="select-all-spots">
+            </label>
+        </header>
+        <div class="spots-content">
+
+            {% for spot in images %} 
+            
+                <article class="spot-card">
+                    <img src="{{ spot.image }}" alt="imagem: {{spot.title}}">
+                    <div class="details-spot">
+                        <h3>{{ spot.title }}</h3>
+                        <input type="checkbox" class="spot-checkbox">
+                        <input type="hidden" value="{{ spot.string_format }}">
+                    </div>
+                </article>
+            
+            {% endfor %}
+        </div>
+
+        <button id="submit-spots-selected-btn" class="trigger_loader_btn">Continuar</button>
+    </section>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+
+    <script>
+
+        const checkboxs_item = document.querySelectorAll('.spot-checkbox')
+        const checkbox_all = document.querySelector('#select-all-spots')
+        const next_btn = document.querySelector('#submit-spots-selected-btn')
+
+        checkbox_all.addEventListener('change', (e) => {
+
+            if(e.target.checked){
+                checkboxs_item.forEach( item => {
+                    item.checked = true
+                })
+                return
+            }
+            checkboxs_item.forEach( item => {
+                item.checked = false
+            })
+        })
+
+        next_btn.addEventListener('click', () => {
+            selected = Array.from(checkboxs_item)
+            .reduce( (acc, item) => {
+
+                if(item.checked){
+                    let sibling = item.parentElement.querySelector('input[type=hidden]')
+                    if(sibling) acc.push(sibling.value)
+                }
+
+                return acc
+            }, [])
+
+            sessionStorage.setItem('spots-selected', JSON.stringify(selected))
+
+            window.location.href = '{{ url_for("report")}}'
+        })
+
+    </script>
+
+{% endblock %}

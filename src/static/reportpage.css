@@ -1,0 +1,77 @@
+main {
+    width: 80%; height: 90vh;
+
+    padding: 2rem 1rem; box-sizing: border-box;
+
+    display: flex; flex-direction: column;
+
+    align-items: center; justify-content: flex-start;
+
+    background-color: white; border-radius: 4px;
+
+    overflow-y: auto;
+}
+
+main section.introduction-section {
+
+    width: 90%; height: fit-content;
+
+    display: flex; flex-direction: column;
+
+    align-items: center; justify-content: flex-start;
+
+    box-sizing: border-box; margin-bottom: 2rem;
+}
+
+main section.introduction-section h1 {
+
+    font-size: 28pt; margin-right: auto;
+}
+
+main section.introduction-section img {
+
+    aspect-ratio: 16/9;
+    width: 60%;
+}
+
+main section.introduction-section article.resume-description {
+
+    width: 100%; font-size: 13pt;
+
+    text-align: center; margin-right: auto;
+}
+
+main section.spots-section {
+
+    display: flex; flex-direction: column;
+
+    align-items: center; justify-content: flex-start;
+
+    width: 100%; height: fit-content;
+}
+
+main section.spots-section a.spot-card {
+
+    width: 80%; height: 60vh;
+
+    padding: 1rem 0; box-sizing: border-box;
+
+    background-color: white; border-radius: 8px;
+
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.4), -1rem -1rem 1rem rgba(255, 255, 255, 0.7);
+
+    display: grid; place-items: center;
+
+    margin-bottom: 2rem;
+}
+
+main section.spots-section a.spot-card h3 {
+
+    font-size: 24pt; color: white;
+
+    background-color: rgba(0, 0, 0, 0.4);
+
+    width: fit-content; height: fit-content;
+
+    text-align: center;
+}

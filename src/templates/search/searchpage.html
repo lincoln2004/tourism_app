@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block css_container %}
+
+    <link rel="stylesheet" href="{{ url_for('static', path='search/searchpage.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+    <form action="{{ url_for('describing') }}" method="get">
+        <input type="text" name="search" placeholder="Pesquisar região de interesse">
+
+        <button type="submit" class="submit-search-btn trigger_loader_btn">Procurar</button>
+
+    </form>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block css_container %}
+
+    <link rel="stylesheet" href="{{ url_for('static', path='search/location_description.css')}}">
+
+{% endblock %}
+
+{% block content %}
+
+    <main>
+        <h1>Local identificado: {{local.nome}}</h1>
+
+        <article>
+            <Strong>Descrição:</Strong>
+            <p id="descricao-box">
+                {{local.descricao | safe}}
+            </p>
+        </article>
+
+        <button id="next-stage-btn" class="trigger_loader_btn">Continuar</button>
+    </main>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+    const descricao = document.querySelector('#descricao-box')
+    const next_btn = document.querySelector('#next-stage-btn')
+
+    next_btn.addEventListener('click', () => {
+
+        sessionStorage.clear()
+        sessionStorage.setItem('description', descricao.innerText)
+
+        window.location.href = "{{ url_for('spot_selection') }}"
+    })
+
+</script>
+
+{% endblock %}

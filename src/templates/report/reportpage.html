@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block css_container %}
+
+    <link rel="stylesheet" href="{{ url_for('static', path='reportpage.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+    <main>
+
+        <section class="introduction-section">
+            <h1>{{ request.cookies.get('current_location') }}</h1>
+            <img src="{{ local_image.image }}" alt="{{ request.cookies.get('current_location') }}">
+            <article class="resume-description"></article>
+        </section>
+
+        <section class="spots-section"></section>
+
+    </main>
+
+{% endblock %}
+
+{% block scripts %}
+
+    <script>
+        const location_description = document.querySelector('.resume-description')
+        const spots_sec = document.querySelector('.spots-section')
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const description = sessionStorage.getItem('description')
+            const spots = JSON.parse(sessionStorage.getItem('spots-selected')) || null 
+
+            if(!spots) window.location.href = '{{ url_for("search") }}' 
+
+            location_description.innerText = description
+
+            spots.forEach( spot => {
+ 
+                let card = document.createElement('a')
+                card.classList.add('spot-card')
+                
+                let name_spot = document.createElement('h3')
+
+                const temp = JSON.parse(spot)
+
+                card.href = temp.url
+                card.style.background = `url('${temp.image}') center / contain no-repeat scroll` 
+
+                name_spot.innerText = temp.title
+
+                card.appendChild(name_spot)
+                spots_sec.appendChild(card)
+            })
+        })
+    </script>
+
+{% endblock %}

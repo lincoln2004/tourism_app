@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block css_container %}
+
+    <link rel="stylesheet" href="{{ url_for('static', path='principal/principalpage.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<main>
+
+    <h1>SpotGuru</h1>
+
+    <p>Deixe os caminhos conhecidos para trás. Aventure-se pelo mundo e desvende lugares inexplorados</p>
+
+    <a href="{{ url_for('search') }}">Procurar pontos turisticos</a>
+</main>
+
+{% endblock %}
